@@ -1,0 +1,151 @@
+/* ── FIGMA DESIGN TOKENS ── */
+:root {
+  --bg:         #ece5f0;
+  --darkgreen:  #012622;
+  --green:      #013b36;
+  --midgreen:   #057c72;
+  --lightgreen: #066d62;
+  --orange:     #ff8400;
+  --white:      #ece5f0;
+  --black:      #000000;
+  --shadow-sm:  4px 4px 8px rgba(0,0,0,0.25);
+  --shadow-md:  4px 4px 16px rgba(0,0,0,0.25);
+  --radius-sm:  16px;
+  --radius-pill:99px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  overflow: hidden;
+}
+
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; border: none; }
+a { text-decoration: none; color: inherit; }
+
+/* ── SHARED COMPONENTS ── */
+
+/* Background blobs matching Figma ellipses */
+.sl-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.sl-bg::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(1,38,34,0.12) 0%, transparent 65%);
+  top: -300px; right: -200px;
+}
+.sl-bg::after {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(1,38,34,0.12) 0%, transparent 65%);
+  bottom: -300px; left: -200px;
+}
+
+/* Nav Buttons */
+.nav-btn {
+  width: 56px; height: 56px;
+  background: var(--darkgreen);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+.nav-btn:hover,
+.nav-btn--hover { background: var(--midgreen); transform: scale(1.05); }
+.nav-btn svg { width: 26px; height: 26px; fill: white; }
+
+.nav-bar {
+  display: flex; gap: 16px; align-items: center;
+}
+
+/* CTA buttons */
+.btn-dark {
+  background: var(--darkgreen);
+  color: white;
+  border-radius: var(--radius-pill);
+  padding: 0 28px;
+  height: 56px;
+  font-size: 1rem;
+  font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-dark:hover { background: var(--midgreen); transform: translateY(-2px); }
+
+.btn-orange {
+  background: var(--orange);
+  color: white;
+  border-radius: var(--radius-pill);
+  padding: 0 28px;
+  height: 56px;
+  font-size: 1rem;
+  font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-orange:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Camera device selector (overlaid on video panels) */
+.cam-select {
+  position: absolute; top: 12px; left: 12px; z-index: 5;
+  max-width: 55%;
+  background: rgba(1,38,34,0.75);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 0.72rem; font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+.cam-select option { color: #000; }
+.cam-select--sm {
+  top: 4px; left: 4px; max-width: 70%;
+  font-size: 0.6rem; padding: 2px 6px;
+}
+
+/* Progress bar */
+.progress-track {
+  width: 100%; height: 32px;
+  background: var(--darkgreen);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--lightgreen);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 14px;
+  overflow: hidden;
+}
+.progress-fill span {
+  font-size: 0.78rem; font-weight: 700; color: white; white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  letter-spacing: 0.02em;
+}
+
+/* Page wrapper */
+.page {
+  position: relative; z-index: 1;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 24px 32px 20px;
+  gap: 16px;
+}

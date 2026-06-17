@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Figma__get_design_context",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(node -e \"require\\('fs'\\).readFileSync\\('src/pages/AlphabetPage.jsx','utf8'\\)\")",
+      "Bash(npx vite *)",
+      "Bash(cd \"/c/Users/elina/Downloads/signlearn\" && cat index.html)",
+      "Read(//c/c/Users/elina/Downloads/signlearn/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js)"
+    ]
+  }
+}
